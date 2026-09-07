@@ -10,16 +10,17 @@ int AABB_check_point(AABB *a, int16_t x, int16_t y) {
 
 int AABB_check_AABB(AABB *a, AABB *b) {
     if (!a->active || !b->active) return 0;
-    if (AABB_check_point(a, b->x, b->y)
-           || AABB_check_point(a, b->x + b->w, b->y)
-           || AABB_check_point(a, b->x, b->y + b->h)
-           || AABB_check_point(a, b->x + b->w, b->y + b->h)) return 1;
+    if (AABB_check_point(a, b->x, b->y) || AABB_check_point(a, b->x + b->w, b->y)
+        || AABB_check_point(a, b->x, b->y + b->h)
+        || AABB_check_point(a, b->x + b->w, b->y + b->h))
+        return 1;
 
     /* Silly hack, check midway points */
     if (AABB_check_point(a, b->x + b->w / 2, b->y)
-           || AABB_check_point(a, b->x, b->y + b->h / 2)
-           || AABB_check_point(a, b->x + b->w / 2, b->y + b->h)
-           || AABB_check_point(a, b->x + b->w, b->y + b->h / 2)) return 1;
+        || AABB_check_point(a, b->x, b->y + b->h / 2)
+        || AABB_check_point(a, b->x + b->w / 2, b->y + b->h)
+        || AABB_check_point(a, b->x + b->w, b->y + b->h / 2))
+        return 1;
 
     return 0;
 }
