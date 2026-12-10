@@ -8,6 +8,9 @@
 extern int enet_initialize(void);
 extern void enet_deinitialize(void);
 
+#define WINDOW_WIDTH_HD 1440
+#define WINDOW_HEIGHT_HD 720
+
 int quit = 0;
 
 int init(void) {
@@ -18,6 +21,15 @@ int init(void) {
 
     /* Check for failure creating window */
     if (!IsWindowReady()) return 1;
+
+    /* Scale window size to display resolution */
+    int mon         = GetCurrentMonitor();
+    int monw        = GetMonitorWidth(mon);
+    int monh        = GetMonitorHeight(mon);
+    int max         = monw > monh ? monw : monh;
+    float scale = (float)max / 1920.f;
+    SetWindowSize(WINDOW_WIDTH_HD * scale, WINDOW_HEIGHT_HD * scale);
+
     SetExitKey(0); /* Unbind exit key so ESC doesn't quit the program */
     if (enet_initialize()) {
         CloseWindow();
