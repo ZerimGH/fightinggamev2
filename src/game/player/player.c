@@ -3,10 +3,11 @@
 #include "global.h"
 #include "input.h"
 #include "log.h"
+#include "player_attack.h"
+#include "player_dead.h"
 #include "player_hurt.h"
 #include "player_idle.h"
 #include "player_private.h"
-#include "player_punch.h"
 #include "player_walk.h"
 #include "world.h"
 #include <stdint.h>
@@ -16,8 +17,9 @@
 #define DO_MAGIC                                                                 \
     X(PLAYER_STATE_IDLE, player_idle)                                            \
     X(PLAYER_STATE_WALK, player_walk)                                            \
-    X(PLAYER_STATE_PUNCH, player_punch)                                          \
-    X(PLAYER_STATE_HURT, player_hurt)
+    X(PLAYER_STATE_ATTACK, player_attack)                                        \
+    X(PLAYER_STATE_HURT, player_hurt)                                            \
+    X(PLAYER_STATE_DEAD, player_dead)
 
 void player_init(Player *p, int idx, int tot) {
     int16_t spacing  = (WORLD_WIDTH - PLAYER_RENDER_WIDTH) / (tot - 1);
@@ -29,18 +31,12 @@ void player_init(Player *p, int idx, int tot) {
         PLAYER_RENDER_HEIGHT * 2 / 3,
         1};
 
-    p->punch_box = (AABB){
-        PLAYER_RENDER_WIDTH * 19 / 24 - PLAYER_RENDER_WIDTH / 15 * 2,
-        PLAYER_RENDER_HEIGHT * 15 / 32,
-        PLAYER_RENDER_WIDTH / 15 * 3,
-        PLAYER_RENDER_WIDTH / 15,
-        0};
-
     p->state      = PLAYER_STATE_IDLE;
     p->frames     = 0;
     p->anim_frame = 0;
     p->facing     = 1;
     p->connected  = 1;
+    p->health     = PLAYER_INIT_HEALTH;
 }
 
 static void player_state_enter(Player *p, PlayerState new) {
@@ -96,12 +92,17 @@ void player_do_collisions(Player *p1, Player *p2) {
 #undef X
 
     if (p1->state != PLAYER_STATE_HURT) {
+        /* Check hitbox */
         AABB a = AABB_relative(&p1->collision_box, p1);
-        AABB b = AABB_relative(&p2->punch_box, p2);
+        AABB b = AABB_relative(&p2->hit_box, p2);
         if (AABB_check_AABB(&a, &b)) {
+            AttackInfo info = attack_get_info(p2->attack);
             player_state_change(p1, PLAYER_STATE_HURT);
-            // p1->knockback_dir = p1->x <= p2->x ? -1 : 1;
+            // p1->facing = -p2->facing;
+
             p1->knockback_dir = p2->facing;
+            p1->health = p1->health < info.damage ? 0 : p1->health - info.damage;
+            if (p1->health == 0) player_state_change(p1, PLAYER_STATE_DEAD);
         }
     }
 

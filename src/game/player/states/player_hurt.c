@@ -4,7 +4,7 @@
 
 #define KNOCKBACK_SPEED 1
 
-void player_hurt_enter(Player *p) {}
+void player_hurt_enter(Player *p) { p->animation = PLAYER_ANIMATION_HURT; }
 
 void player_hurt_exit(Player *p) {}
 

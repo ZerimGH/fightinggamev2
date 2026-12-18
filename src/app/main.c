@@ -23,10 +23,10 @@ int init(void) {
     if (!IsWindowReady()) return 1;
 
     /* Scale window size to display resolution */
-    int mon         = GetCurrentMonitor();
-    int monw        = GetMonitorWidth(mon);
-    int monh        = GetMonitorHeight(mon);
-    int max         = monw > monh ? monw : monh;
+    int mon     = GetCurrentMonitor();
+    int monw    = GetMonitorWidth(mon);
+    int monh    = GetMonitorHeight(mon);
+    int max     = monw > monh ? monw : monh;
     float scale = (float)max / 1920.f;
     SetWindowSize(WINDOW_WIDTH_HD * scale, WINDOW_HEIGHT_HD * scale);
 

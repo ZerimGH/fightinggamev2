@@ -5,7 +5,7 @@
 
 #define PLAYER_SPEED 4
 
-void player_walk_enter(Player *p) {}
+void player_walk_enter(Player *p) { p->animation = PLAYER_ANIMATION_WALK; }
 
 void player_walk_exit(Player *p) {}
 
@@ -21,7 +21,11 @@ void player_walk_apply_inputs(Player *p, Input inputs, Input linputs) {
     if (left && !right) { p->facing = -1; }
     if (right && !left) { p->facing = 1; }
     if (inputs.fields.punch && !linputs.fields.punch) {
-        player_state_change(p, PLAYER_STATE_PUNCH);
+        player_start_attack(p, ATTACK_PUNCH);
+    }
+
+    if (inputs.fields.kick && !linputs.fields.kick) {
+        player_start_attack(p, ATTACK_KICK);
     }
 }
 
