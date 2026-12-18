@@ -39,7 +39,7 @@ static void backspace(void) {
 
 static int validate(void) {
     if (name_len == 0) return 0;
-    if (num_players >= MAX_PLAYERS || num_players < 2) return 0;
+    if (num_players > MAX_PLAYERS || num_players < 2) return 0;
     return 1;
 }
 
