@@ -1,5 +1,7 @@
 #ifndef ASSETS_H
 #define ASSETS_H
+/* background.png */
+extern unsigned char background_png[4903];
 /* player_dead.png */
 extern unsigned char player_dead_png[614];
 /* player_hurt.png */

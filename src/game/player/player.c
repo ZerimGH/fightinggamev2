@@ -24,7 +24,7 @@
 void player_init(Player *p, int idx, int tot) {
     int16_t spacing  = (WORLD_WIDTH - PLAYER_RENDER_WIDTH) / (tot - 1);
     p->x             = spacing * idx;
-    p->y             = 0;
+    p->y             = 50;
     p->collision_box = (AABB){PLAYER_RENDER_WIDTH / 2 - PLAYER_RENDER_WIDTH / 10,
         0,
         PLAYER_RENDER_WIDTH / 6,
