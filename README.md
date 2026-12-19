@@ -18,5 +18,6 @@ This is a fighting game written in C, using Raylib and ENet
 - Maybe more characters
 - Refactor a bit
 - Make network code more robust
+- Add wayland support to raylib build
 - Fix timing issue (at least on linux) when resizing window or due to other weird compositor stuff
 - Draw a better background
